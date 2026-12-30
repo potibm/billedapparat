@@ -11,7 +11,8 @@ import { MyMenu } from "./MyMenu";
 
 export const MyAppBar = (props: AppBarProps) => (
   <AppBar {...props} color="secondary">
-    <Box sx={{ flex: 1, display: "flex", alignItems: "center" }}>
+    {/* minWidth 0 lets the texts give way, so the buttons on the right stay on a phone. */}
+    <Box sx={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center" }}>
       <Logo
         style={{
           height: "32px",
@@ -23,16 +24,26 @@ export const MyAppBar = (props: AppBarProps) => (
       <Typography
         variant="h6"
         color="inherit"
+        noWrap
         sx={{
+          minWidth: 0,
           fontWeight: 100,
           letterSpacing: ".1rem",
           textTransform: "uppercase",
-          marginRight: "10em",
+          marginRight: { sm: 1, md: "10em" },
+          // No room for it on a phone.
+          display: { xs: "none", sm: "block" },
         }}
       >
         Billedapparat
       </Typography>
-      <TitlePortal />
+      {/* Inline, so that a long title ends in an ellipsis. */}
+      <TitlePortal
+        sx={{
+          minWidth: 0,
+          "& .RaConfigurable-root": { display: "inline" },
+        }}
+      />
     </Box>
   </AppBar>
 );
